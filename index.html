@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas & New Year Madness 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:'Nunito',sans-serif;
+    color:#61466e;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffe1ef,#d9f5ff,#e9ddff,#fff1bd);
+    background-attachment:fixed;
+    overflow-x:hidden;
+}
+
+body:before{
+    content:"❄️  ⭐  🎄  🐧  🎀  ❄️  🎁  ⭐";
+    position:fixed;
+    top:12px;
+    left:0;
+    width:100%;
+    text-align:center;
+    font-size:25px;
+    opacity:.7;
+    pointer-events:none;
+    animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{50%{transform:translateY(12px)}}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:80px 15px 30px;
+    text-align:center;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.page.active{display:flex;animation:appear .6s ease}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+    width:min(94%,760px);
+    padding:30px 20px;
+    background:rgba(255,255,255,.9);
+    border:4px dashed #ffc0dc;
+    border-radius:32px;
+    box-shadow:0 12px 30px #a78ab333;
+}
+
+h1,h2,h3{
+    font-family:'Fredoka',sans-serif;
+    color:#a34d87;
+    margin-bottom:14px;
+}
+
+h1{font-size:clamp(30px,7vw,48px)}
+h2{font-size:30px}
+
+p{font-size:17px;line-height:1.7;margin:12px 0}
+
+button{
+    font-family:'Fredoka',sans-serif;
+    font-size:17px;
+    font-weight:600;
+    color:white;
+    background:linear-gradient(135deg,#ff91bc,#b99bff);
+    border:3px solid white;
+    border-radius:50px;
+    padding:13px 24px;
+    margin:9px 5px;
+    cursor:pointer;
+    box-shadow:0 5px 0 #d28ab7;
+    transition:.2s;
+}
+
+button:hover{transform:translateY(-4px) rotate(-2deg)}
+
+.emoji{
+    font-size:80px;
+    margin:12px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{50%{transform:translateY(-12px) rotate(5deg)}}
+
+.options{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin:22px 0;
+}
+
+.option{
+    background:#e7f7ff;
+    border:3px solid #a8dcf5;
+    border-radius:25px;
+    padding:20px;
+    width:180px;
+    box-shadow:0 6px 0 #b9e5f5;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.option:hover{transform:rotate(-3deg) scale(1.04)}
+.option .big{font-size:55px}
+.option h3{font-size:19px;margin-top:8px}
+
+.message{
+    font-weight:800;
+    min-height:55px;
+    margin:15px auto;
+}
+
+.success{color:#299b73}
+.error{color:#dc5877}
+
+.gift{
+    font-size:115px;
+    cursor:pointer;
+    display:inline-block;
+    transition:.3s;
+}
+
+.gift:hover{transform:scale(1.15) rotate(10deg)}
+
+.count{
+    font-family:'Fredoka',sans-serif;
+    font-size:75px;
+    color:#e66da5;
+    margin:15px;
+}
+
+.resolution{
+    background:#fff0ca;
+    border:3px solid #ffdb91;
+    border-radius:22px;
+    padding:17px;
+    margin:12px;
+    cursor:pointer;
+    font-weight:800;
+    transition:.2s;
+}
+
+.resolution:hover{transform:scale(1.04)}
+
+.final-letter{
+    background:#fff4cf;
+    border:3px dashed #f2c76d;
+    border-radius:25px;
+    padding:24px;
+    text-align:left;
+    margin-top:20px;
+}
+
+.confetti{
+    position:fixed;
+    top:-30px;
+    z-index:20;
+    pointer-events:none;
+    font-size:25px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+.small{font-size:13px;opacity:.7}
+
+@media(max-width:500px){
+    .card{padding:25px 14px}
+    .option{width:42%;min-width:130px;padding:13px 7px}
+    p{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<section class="page active" id="home">
+<div class="card">
+    <div class="emoji">🐧🎄🎅</div>
+    <h1>Christmas & New Year Madness!</h1>
+    <p>Oye! Ek minute ruk jao! 😂</p>
+    <p>Santa ne ek secret surprise bheja hai. Lekin pehle kuch challenges complete karne padenge!</p>
+    <p>Warning: Yahan logic se zyada luck kaam aayega. 🤣</p>
+    <button onclick="go('christmas')">Enter Wonderland 🎄</button>
+    <p class="small">OFFICIAL DEPARTMENT OF FULL-TIME MASTI</p>
+</div>
+</section>
+
+<!-- CHRISTMAS GAME -->
+<section class="page" id="christmas">
+<div class="card">
+    <div class="emoji">🎅🐧</div>
+    <h1>Santa's Secret Security!</h1>
+    <p>Santa ka gift chori ho gaya! 😱</p>
+    <p>Teen penguins mein se Santa ka asli helper kaun hai?</p>
+
+    <div class="options">
+        <div class="option" onclick="wrong(1)">
+            <div class="big">🐧</div>
+            <h3>Drama Penguin</h3>
+            <p>Bas drama karta hai</p>
+        </div>
+
+        <div class="option" onclick="wrong(2)">
+            <div class="big">🐧</div>
+            <h3>Lazy Penguin</h3>
+            <p>Kaam kal karega</p>
+        </div>
+
+        <div class="option" onclick="right()">
+            <div class="big">🐧</div>
+            <h3>Santa's Helper</h3>
+            <p>Actually responsible</p>
+        </div>
+    </div>
+
+    <div class="message" id="gameMessage"></div>
+    <button id="christmasNext" style="display:none" onclick="go('gift')">Open Christmas Gift 🎁</button>
+</div>
+</section>
+
+<!-- CHRISTMAS GIFT -->
+<section class="page" id="gift">
+<div class="card">
+    <div class="emoji">🎄✨</div>
+    <h1>Christmas Gift Unlocked!</h1>
+    <p>Santa checked the naughty list twice...</p>
+    <p>Apparently, tumhara naam dono baar aa gaya! 😂</p>
+    <div class="gift" onclick="openGift()" id="giftIcon">🎁</div>
+    <h2 id="giftMessage">Tap karo! Gift ke andar kya hai?</h2>
+    <button id="giftNext" style="display:none" onclick="go('newyear')">Next: New Year Party 🎆</button>
+</div>
+</section>
+
+<!-- NEW YEAR -->
+<section class="page" id="newyear">
+<div class="card">
+    <div class="emoji">🎆🥳</div>
+    <h1>New Year Dhamaka!</h1>
+    <p>Purane saal ki tension ko bolo BYE BYE!</p>
+    <p>New Year 2027 ke liye ready ho jao!</p>
+
+    <div class="count" id="counter">2027</div>
+    <h2 id="yearMessage">3... 2... 1... LET'S GO!</h2>
+
+    <button onclick="startCountdown()" id="startBtn">Start Countdown 🎉</button>
+    <button onclick="go('resolution')">Funny Resolutions 🤣</button>
+</div>
+</section>
+
+<!-- RESOLUTIONS -->
+<section class="page" id="resolution">
+<div class="card">
+    <div class="emoji">🤡📋</div>
+    <h1>2027 Resolutions</h1>
+    <p>Is baar seriously follow karna... pakka? 😂</p>
+
+    <div class="resolution" onclick="choose(this)">📚 Is saal padhai karenge... kal se!</div>
+    <div class="resolution" onclick="choose(this)">💰 Paise save karenge, shopping kam!</div>
+    <div class="resolution" onclick="choose(this)">😴 Raat ko jaldi soyenge... bas ek last reel!</div>
+    <div class="resolution" onclick="choose(this)">🍕 Healthy eating... pizza ke baad!</div>
+
+    <div class="message" id="resolutionMessage"></div>
+    <button onclick="go('final')">Final Surprise 💖</button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="page" id="final">
+<div class="card">
+    <div class="emoji">🎊🐧💗</div>
+    <h1>Happy New Year 2027!</h1>
+    <p>Ek aur saal, ek aur chance to create memories!</p>
+
+    <div class="final-letter">
+        <h2>Dear Human, 😂💌</h2>
+        <p>
+        Christmas ho ya New Year, life mein happiness,
+        laughter aur thodi si pagalpan zaroori hai!
+        </p>
+        <p>
+        May your days be full of good surprises,
+        your problems be small, and your snacks be unlimited!
+        </p>
+        <p>
+        Jo goals last year complete nahi hue,
+        unhe is saal phir se ignore mat karna! 🤣
+        </p>
+        <p>
+        Stay happy, stay silly, aur apni legendary
+        personality ko kabhi update mat karna!
+        </p>
+        <h2 style="text-align:center">Lots of Good Vibes! 💕</h2>
+    </div>
+
+    <button onclick="celebrate()">Party Again! 🎉</button>
+    <button onclick="go('home')">Back to Home 🏠</button>
+</div>
+</section>
+
+<script>
+function go(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+}
+
+function wrong(n){
+    const m=document.getElementById('gameMessage');
+    m.className='message error';
+
+    if(n===1){
+        m.textContent="❌ Access Denied! Itna drama toh TV serial mein bhi nahi hota! 😂";
+    }else{
+        m.textContent="❌ Error 404! Ye toh gift ke saath hi so gaya! 🤣";
+    }
+}
+
+function right(){
+    const m=document.getElementById('gameMessage');
+    m.className='message success';
+    m.textContent="✅ Correct! Santa ka asli helper mil gaya! Mission successful!";
+    celebrate();
+    document.getElementById('christmasNext').style.display='inline-block';
+}
+
+let opened=false;
+
+function openGift(){
+    if(opened)return;
+    opened=true;
+    document.getElementById('giftIcon').textContent="🎉💥🎊";
+    document.getElementById('giftMessage').textContent=
+    "SURPRISE! Gift mein unlimited happiness aur zero responsibilities! 😂";
+    celebrate();
+    document.getElementById('giftNext').style.display='inline-block';
+}
+
+let countdownStarted=false;
+
+function startCountdown(){
+    if(countdownStarted)return;
+    countdownStarted=true;
+
+    let n=3;
+    const counter=document.getElementById('counter');
+    const message=document.getElementById('yearMessage');
+    document.getElementById('startBtn').style.display='none';
+
+    counter.textContent=n;
+
+    const timer=setInterval(()=>{
+        n--;
+
+        if(n>0){
+            counter.textContent=n;
+        }else{
+            clearInterval(timer);
+            counter.textContent="2027";
+            message.textContent="HAPPY NEW YEAR! 🎆🥳";
+            celebrate();
+        }
+    },1000);
+}
+
+function choose(element){
+    document.querySelectorAll('.resolution').forEach(e=>{
+        e.style.background='#fff0ca';
+    });
+
+    element.style.background='#d5f8df';
+
+    document.getElementById('resolutionMessage').textContent=
+    "Resolution saved! Ab dekhte hain kitne din tikta hai! 😂";
+}
+
+function celebrate(){
+    const emojis=["🎉","🎊","✨","🎄","⭐","🎁","🐧","🎆","💖"];
+
+    for(let i=0;i<60;i++){
+        const el=document.createElement('div');
+        el.className='confetti';
+        el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left=Math.random()*100+'vw';
+        el.style.animationDuration=(2+Math.random()*3)+'s';
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
